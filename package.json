@@ -1,0 +1,9 @@
+{
+  "name": "riemann-hypothesis-visualizer",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Minimalist interactive visual essay on the Riemann Hypothesis",
+  "scripts": {
+    "test": "node --test"
+  }
+}

@@ -1,22 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#07090f"/>
-      <stop offset="100%" stop-color="#0f172a"/>
-    </linearGradient>
-    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="50%" stop-color="#fbbf24"/>
-      <stop offset="100%" stop-color="#34d399"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <line x1="600" y1="60" x2="600" y2="570" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 6" opacity="0.5"/>
-  <path d="M 80 410 Q 180 140 280 410 T 480 410 T 680 410 T 880 410 T 1080 410" fill="none" stroke="url(#wave)" stroke-width="4" opacity="0.75"/>
-  <circle cx="600" cy="410" r="9" fill="#fbbf24"/>
-  <circle cx="480" cy="410" r="7" fill="#fbbf24"/>
-  <circle cx="680" cy="410" r="7" fill="#fbbf24"/>
-  <text x="72" y="120" fill="#38bdf8" font-family="Inter, sans-serif" font-size="22" font-weight="700" letter-spacing="2">INTERACTIVE MATHEMATICAL OBSERVATORY</text>
-  <text x="72" y="185" fill="#f8fafc" font-family="Inter, sans-serif" font-size="52" font-weight="800">The Critical Line: Riemann Hypothesis</text>
-  <text x="72" y="240" fill="#94a3b8" font-family="Inter, sans-serif" font-size="26">Lehmer Near-Misses • Mertens Trap • Prime Wave Synthesis • Nov 2026 Lean 4 Proof</text>
+  <rect width="1200" height="630" fill="#0c0e12"/>
+  <line x1="600" y1="70" x2="600" y2="560" stroke="#60a5fa" stroke-width="2" stroke-dasharray="6 6" opacity="0.45"/>
+  <path d="M 80 410 Q 180 140 280 410 T 480 410 T 680 410 T 880 410 T 1080 410" fill="none" stroke="#f59e0b" stroke-width="4" opacity="0.85"/>
+  <circle cx="600" cy="410" r="9" fill="#f59e0b"/>
+  <circle cx="480" cy="410" r="7" fill="#f59e0b"/>
+  <circle cx="680" cy="410" r="7" fill="#f59e0b"/>
+  <text x="72" y="130" fill="#f59e0b" font-family="Inter, sans-serif" font-size="22" font-weight="600" letter-spacing="2">INTERACTIVE VISUAL ESSAY</text>
+  <text x="72" y="195" fill="#eceef2" font-family="Inter, sans-serif" font-size="52" font-weight="700">Why the Riemann Hypothesis Is So Hard</text>
+  <text x="72" y="250" fill="#eceef2" opacity="0.65" font-family="Inter, sans-serif" font-size="26">The Balance Line • Near-Miss Trap • Primes From Waves • Nov 2026 Lean 4 Proof</text>
 </svg>
