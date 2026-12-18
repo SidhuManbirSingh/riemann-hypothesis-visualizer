@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Critical Line — Interactive Riemann Hypothesis Visualizer</title>
+  <meta name="description" content="Interactive mathematical observatory showing what the Riemann Hypothesis claims, why 10^13 supercomputer checks & historical proofs fail (Lehmer pairs, Mertens trap), prime wave synthesis, and the Nov 2026 Lean 4 proof." />
+  <meta property="og:title" content="The Critical Line: Why the Riemann Hypothesis Resisted 167 Years of Proofs" />
+  <meta property="og:description" content="Explore real Lehmer near-miss zeros, the Mertens Conjecture trap, Prime Wave Synthesis, and the Nov 2026 Lean 4 formalization." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://sidhumanbirsingh.github.io/riemann-hypothesis-visualizer/og-preview.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="hero-header">
+      <div class="hero-title-group">
+        <div class="badge-row">
+          <span class="pill pill-cyan">1859 Millennium Problem</span>
+          <span class="pill pill-emerald">Nov 2026 Lean 4 Milestone</span>
+          <span class="pill pill-amber">$0 Static Observatory</span>
+        </div>
+        <h1>The Critical Line: Why the Riemann Hypothesis Resisted 167 Years of Proofs</h1>
+        <p class="hero-sub">
+          Interactive proof-gap &amp; zero-landscape explorer: watch real <strong>Lehmer near-miss zeros</strong> threaten to split off &sigma; = 1/2, see why the <strong>Mertens Conjecture</strong> fooled mathematicians for 88 years, synthesize primes from zeros, and inspect the <strong>Nov 2026 Lean 4 formalization</strong>.
+        </p>
+      </div>
+      <div class="hero-actions">
+        <button id="btn-export-png" class="btn btn-primary" title="Download high-DPI 1600x900 branded PNG of the active visualization">
+          <span>📸</span> Export PNG for LinkedIn
+        </button>
+        <button id="btn-linkedin-studio" class="btn btn-secondary" title="Open ready-to-publish LinkedIn post drafts">
+          <span>💼</span> LinkedIn Post Studio
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tab-nav" role="tablist" aria-label="Visualization Labs">
+      <button class="tab-btn active" data-tab="tab-zeta" role="tab" aria-selected="true">
+        <span class="tab-num">01</span> Zeta Spiral &amp; Critical Strip
+      </button>
+      <button class="tab-btn" data-tab="tab-hard" role="tab" aria-selected="false">
+        <span class="tab-num">02</span> Why It's So Hard: Near-Misses &amp; Illusions
+      </button>
+      <button class="tab-btn" data-tab="tab-primes" role="tab" aria-selected="false">
+        <span class="tab-num">03</span> Prime Wave Synthesizer
+      </button>
+      <button class="tab-btn" data-tab="tab-proofs" role="tab" aria-selected="false">
+        <span class="tab-num">04</span> Claimed Proofs &amp; Nov 2026 Lean 4 Proof
+      </button>
+    </nav>
+
+    <!-- TAB 1: ZETA SPIRAL & CRITICAL STRIP -->
+    <section id="tab-zeta" class="tab-panel active">
+      <div class="lab-grid lab-grid-2col">
+        <div class="card canvas-card">
+          <div class="card-header">
+            <div>
+              <h2>Complex Plane Trajectory: &zeta;(&sigma; + it)</h2>
+              <p class="card-sub">Only when &sigma; = 0.500 does the spiral thread directly through the origin (0, 0).</p>
+            </div>
+            <div class="readout-box" id="zeta-readout">
+              <div><span class="lbl">s =</span> <span id="val-s" class="mono cyan">0.500 + 38.00i</span></div>
+              <div><span class="lbl">|&zeta;(s)| =</span> <span id="val-absz" class="mono amber">0.0000</span></div>
+            </div>
+          </div>
+          <div class="canvas-wrap tall">
+            <canvas id="canvas-spiral"></canvas>
+          </div>
+          <div class="controls-bar">
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="slider-sigma">&sigma; = Re(s)</label>
+                <span id="lbl-sigma" class="mono cyan">0.500</span>
+              </div>
+              <input type="range" id="slider-sigma" min="0" max="1" step="0.005" value="0.5" />
+              <div class="btn-row-xs">
+                <button id="btn-snap-half" class="btn-xs btn-cyan">Snap to &sigma; = 1/2</button>
+                <button id="btn-offline" class="btn-xs btn-rose">Try Off-Line (&sigma; = 0.56)</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="slider-t">t = Im(s)</label>
+                <span id="lbl-t" class="mono amber">38.00</span>
+              </div>
+              <input type="range" id="slider-t" min="0.5" max="55" step="0.01" value="38.0" />
+              <div class="btn-row-xs">
+                <button id="btn-play-t" class="btn-xs btn-emerald">▶ Play Sweep</button>
+                <select id="select-speed" class="select-xs" aria-label="Sweep speed">
+                  <option value="0.03">0.5x</option>
+                  <option value="0.06" selected>1x</option>
+                  <option value="0.14">2.5x</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="zero-chips-row">
+            <span class="chips-title">Jump to exact zeros:</span>
+            <div id="zero-chips" class="chips-list"></div>
+          </div>
+        </div>
+
+        <div class="card canvas-card">
+          <div class="card-header">
+            <div>
+              <h2>Magnitude |&zeta;(&sigma; + it)| &amp; Critical Strip</h2>
+              <p class="card-sub">Top: magnitude along your &sigma; slice. Bottom: 2D strip &sigma; &isin; [0, 1], t &isin; [0, 55].</p>
+            </div>
+          </div>
+          <div class="dual-canvas-stack">
+            <div class="canvas-wrap half">
+              <canvas id="canvas-zeta-wave"></canvas>
+            </div>
+            <div class="canvas-wrap half">
+              <canvas id="canvas-strip"></canvas>
+            </div>
+          </div>
+          <div class="insight-callout">
+            <strong>Why this matters:</strong> Notice how shifting &sigma; by just <code>+0.06</code> lifts every valley in the top waveform <em>above zero</em>. RH claims that across all of infinite height <em>t</em> &rarr; &infin;, no valley ever touches zero anywhere outside &sigma; = 1/2.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: WHY IT'S SO HARD -->
+    <section id="tab-hard" class="tab-panel">
+      <div class="subtab-bar">
+        <button class="subtab-btn active" data-subtab="sub-lehmer">A. Lehmer's Phenomenon (Near-Miss Zeros)</button>
+        <button class="subtab-btn" data-subtab="sub-mertens">B. The Mertens Conjecture Trap &amp; Skewes' Number</button>
+      </div>
+
+      <!-- Subtab A: Lehmer -->
+      <div id="sub-lehmer" class="subtab-panel active">
+        <div class="lab-grid lab-grid-2col-wide">
+          <div class="card canvas-card">
+            <div class="card-header">
+              <div>
+                <h2>Hardy Z(t) Microscope: Real Near-Misses</h2>
+                <p class="card-sub">Computed live via the Riemann–Siegel formula. Drag &Delta;Z downward to simulate a tiny analytic error.</p>
+              </div>
+              <div id="lehmer-status-badge" class="status-badge status-ok">RH INTACT: 2 REAL ZEROS ON &sigma; = 1/2</div>
+            </div>
+            <div class="dual-canvas-stack">
+              <div class="canvas-wrap short">
+                <canvas id="canvas-lehmer-macro"></canvas>
+              </div>
+              <div class="canvas-wrap med">
+                <canvas id="canvas-lehmer-micro"></canvas>
+              </div>
+            </div>
+            <div class="controls-bar">
+              <div class="control-group">
+                <label>Near-Miss Preset</label>
+                <div class="btn-row-xs">
+                  <button class="btn-xs btn-cyan preset-lehmer active" data-preset="7005">Lehmer's 1956 Pair (t &approx; 7005.08, peak +0.00394)</button>
+                  <button class="btn-xs btn-amber preset-lehmer" data-preset="17143">Extreme Pair (t &approx; 17143.80, peak +0.00206)</button>
+                </div>
+              </div>
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="slider-delta-z">Perturb Curve &Delta;Z (Simulate Proof/Precision Gap)</label>
+                  <span id="lbl-delta-z" class="mono rose">0.0000</span>
+                </div>
+                <input type="range" id="slider-delta-z" min="-0.006" max="0.001" step="0.0001" value="0" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card canvas-card">
+            <div class="card-header">
+              <div>
+                <h2>Critical Strip Zero-Splitting</h2>
+                <p class="card-sub">What happens in the complex plane if an arch fails to cross zero.</p>
+              </div>
+            </div>
+            <div class="canvas-wrap med">
+              <canvas id="canvas-lehmer-split"></canvas>
+            </div>
+            <div class="insight-callout">
+              <strong>Why finite checks can't prove RH:</strong> Even though computers checked the first <strong>10<sup>13</sup> zeros</strong>, adjacent zeros can squeeze arbitrarily close together (<em>Lehmer pairs</em>). At <em>t</em> &approx; 7005.08, the curve rises to only <strong>+0.00394</strong> between swings of &plusmn;8! If anywhere up at <em>t</em> = 10<sup>100</sup> an arch misses zero by 10<sup>-50</sup>, two zeros split horizontally off &sigma; = 1/2 and RH dies.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtab B: Mertens & Skewes -->
+      <div id="sub-mertens" class="subtab-panel">
+        <div class="lab-grid lab-grid-2col-wide">
+          <div class="card canvas-card">
+            <div class="card-header">
+              <div>
+                <h2>The Mertens Conjecture Trap: M(x) vs &plusmn;&radic;x</h2>
+                <p class="card-sub">M(x) = &Sigma;<sub>n&le;x</sub> &mu;(n) looks safely trapped inside &plusmn;&radic;x — yet it was proved FALSE in 1985.</p>
+              </div>
+              <div class="status-badge status-warn">DISPROVED IN 1985 (COUNTEREXAMPLE &gt; 10<sup>14</sup>)</div>
+            </div>
+            <div class="dual-canvas-stack">
+              <div class="canvas-wrap med">
+                <canvas id="canvas-mertens"></canvas>
+              </div>
+              <div class="canvas-wrap short">
+                <canvas id="canvas-mertens-norm"></canvas>
+              </div>
+            </div>
+            <div class="controls-bar">
+              <div class="control-group" style="flex:1">
+                <div class="control-label-row">
+                  <label for="slider-mertens-x">Max x Window</label>
+                  <span id="lbl-mertens-x" class="mono cyan">2500</span>
+                </div>
+                <input type="range" id="slider-mertens-x" min="100" max="5000" step="50" value="2500" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Two Famous Illusions of Finite Evidence</h2>
+            <div class="illusion-cards">
+              <div class="illusion-card">
+                <div class="pill pill-rose">Illusion #1 • 1885–1985</div>
+                <h3>The Mertens Conjecture</h3>
+                <p>Stieltjes (1885) and Mertens (1897) conjectured <code>|M(x)| &lt; &radic;x</code> for all <code>x &gt; 1</code>. Had it been true, it would have <strong>immediately proved the Riemann Hypothesis</strong>.</p>
+                <p>For 88 years, every computer check confirmed it—up to billions of integers, <code>|M(x)|/&radic;x</code> hovered around <code>&plusmn;0.57</code>. Yet in 1985, Odlyzko &amp; te Riele used lattice reduction (LLL) to prove it <strong>eventually breaks &plusmn;1</strong> infinitely often, with the first counterexample lurking beyond <code>10<sup>14</sup></code>.</p>
+              </div>
+              <div class="illusion-card">
+                <div class="pill pill-amber">Illusion #2 • Skewes' Number</div>
+                <h3>&pi;(x) vs li(x) Crossover</h3>
+                <p>For every number a human or supercomputer will ever test, Gauss's logarithmic integral <code>li(x)</code> overestimates the prime count <code>&pi;(x)</code>.</p>
+                <p>Yet Littlewood (1914) proved <code>&pi;(x) - li(x)</code> changes sign infinitely often, and Stanley Skewes (1933) bounded the first crossover below <code>10<sup>10<sup>10<sup>34</sup></sup></sup></code> (later refined to ~<code>1.39 &times; 10<sup>316</sup></code>). Intuition built on small numbers is a trap.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PRIME WAVE SYNTHESIZER -->
+    <section id="tab-primes" class="tab-panel">
+      <div class="lab-grid lab-grid-2col-wide">
+        <div class="card canvas-card">
+          <div class="card-header">
+            <div>
+              <h2>Riemann's Explicit Formula: Primes as Music of the Zeros</h2>
+              <p class="card-sub">Adding zeta zeros reconstructs the exact Chebyshev prime staircase &psi;(x) from smooth waves.</p>
+            </div>
+            <div id="prime-status-badge" class="status-badge status-ok">RH ERROR CORRIDOR: &plusmn;&radic;x</div>
+          </div>
+          <div class="dual-canvas-stack">
+            <div class="canvas-wrap med">
+              <canvas id="canvas-primes"></canvas>
+            </div>
+            <div class="canvas-wrap short">
+              <canvas id="canvas-prime-error"></canvas>
+            </div>
+          </div>
+          <div class="controls-bar">
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="slider-harmonics">Zero Harmonics (K)</label>
+                <span id="lbl-harmonics" class="mono amber">18 / 50</span>
+              </div>
+              <input type="range" id="slider-harmonics" min="0" max="50" step="1" value="18" />
+              <div class="btn-row-xs">
+                <button id="btn-animate-primes" class="btn-xs btn-emerald">▶ Animate Build-Up (0 &rarr; 50)</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <label>Stress-Test: Break the Riemann Hypothesis</label>
+              <label class="toggle-row">
+                <input type="checkbox" id="toggle-rogue-zero" />
+                <span class="toggle-text">Inject Rogue Off-Line Zero (&sigma; = 0.86, t = 18.4)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Why the Zeros Control Prime Randomness</h2>
+          <p class="prose">
+            Each non-trivial zero <code>&rho; = &sigma; + it</code> contributes an oscillating wave to the prime distribution of amplitude proportional to <code>x<sup>&sigma;</sup></code>.
+          </p>
+          <ul class="bullet-list">
+            <li><strong class="cyan">If RH is true (&sigma; = 1/2):</strong> Every prime wave has amplitude <code>O(&radic;x)</code>. Primes are distributed as smoothly as possible—like a random coin flip with tight <code>&plusmn;&radic;x</code> error bounds.</li>
+            <li><strong class="rose">If a single rogue zero exists at &sigma; = 0.86:</strong> Toggle the switch on the left to watch a rogue <code>x<sup>0.86</sup></code> wave hijack the residual error plot, smashing through the <code>&plusmn;&radic;x</code> envelope and creating wild prime-density swings.</li>
+          </ul>
+          <div class="formula-box">
+            &psi;(x) = x &minus; &Sigma;<sub>&rho;</sub> (x<sup>&rho;</sup> / &rho;) &minus; ln(2&pi;) &minus; &frac12;ln(1 &minus; x<sup>&minus;2</sup>)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CLAIMED PROOFS & NOV 2026 LEAN 4 PROOF -->
+    <section id="tab-proofs" class="tab-panel">
+      <div class="lab-grid lab-grid-2col-wide">
+        <div class="card canvas-card">
+          <div class="card-header">
+            <div>
+              <h2>Proof Architecture &amp; The Nov 2026 Lean 4 Dependency Map</h2>
+              <p class="card-sub">Visualizing why historical attempts broke—and how Alp&ouml;ge &amp; Claude's Nov 20, 2026 Lean 4 proof bridges Weil's finite-field geometry to &Zopf;.</p>
+            </div>
+            <span class="pill pill-emerald">Lean FRO Certified (Nov 21, 2026)</span>
+          </div>
+          <div class="canvas-wrap tall">
+            <canvas id="canvas-proof-arch"></canvas>
+          </div>
+          <div class="insight-callout" id="proof-detail-box">
+            <strong>Click any milestone card on the right</strong> to inspect its strategy, where historical proofs failed, or how the Nov 2026 formalization compiles.
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>167 Years of Claimed Proofs &amp; Milestones</h2>
+          <div id="proof-timeline" class="timeline-list"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- LinkedIn Post Studio Modal -->
+  <div id="linkedin-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-title">💼 LinkedIn Post Studio</h2>
+          <p class="card-sub">Ready-to-publish posts tailored to your interactive visualizer + Nov 2026 context.</p>
+        </div>
+        <button id="btn-close-modal" class="btn-icon" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-tabs">
+        <button class="modal-tab active" data-post="story">1. The Story &amp; Visual Hook</button>
+        <button class="modal-tab" data-post="ai">2. AI + Lean 4 vs Infinity</button>
+        <button class="modal-tab" data-post="punchy">3. Short Builder Post</button>
+      </div>
+      <textarea id="linkedin-post-text" class="post-textarea" rows="13" readonly></textarea>
+      <div class="modal-footer">
+        <span id="copy-feedback" class="copy-feedback"></span>
+        <div class="btn-row-xs">
+          <button id="btn-download-from-modal" class="btn btn-secondary">📸 Download Visual PNG</button>
+          <button id="btn-copy-post" class="btn btn-primary">📋 Copy Post Text</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="math.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
